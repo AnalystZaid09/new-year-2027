@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #0b0617;
+    color: #f3e8ff;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: clip;
+    min-height: 100dvh;
+    background:
+      radial-gradient(ellipse 90% 60% at 18% 8%, rgba(192, 132, 252, 0.2), transparent 55%),
+      radial-gradient(ellipse 80% 55% at 86% 24%, rgba(244, 114, 182, 0.16), transparent 58%),
+      radial-gradient(ellipse 75% 60% at 50% 88%, rgba(252, 211, 77, 0.08), transparent 62%),
+      linear-gradient(180deg, #0b0617 0%, #150c2b 42%, #1d1136 72%, #0e071c 100%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.09) 0%,
+      rgba(233, 213, 255, 0.04) 55%,
+      rgba(249, 168, 212, 0.06) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow:
+      0 20px 60px -18px rgba(7, 3, 18, 0.72),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+  }
+
+  .glass-card-soft {
+    background: linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.07) 0%,
+      rgba(192, 132, 252, 0.05) 100%
+    );
+    border: 1px solid rgba(233, 213, 255, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .paper-letter {
+    background-color: #fffaf4;
+    background-image:
+      radial-gradient(circle at 92% 8%, rgba(251, 207, 232, 0.35), transparent 42%),
+      radial-gradient(circle at 8% 95%, rgba(233, 213, 255, 0.34), transparent 45%),
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(192, 132, 252, 0.11) 31px,
+        rgba(192, 132, 252, 0.11) 32px
+      );
+    box-shadow:
+      0 28px 65px -20px rgba(6, 3, 16, 0.78),
+      0 4px 18px rgba(6, 3, 16, 0.38),
+      inset 0 0 0 1px rgba(217, 179, 255, 0.28);
+  }
+
+  .washi-tape {
+    background: linear-gradient(
+      90deg,
+      rgba(251, 207, 232, 0.58) 0%,
+      rgba(233, 213, 255, 0.62) 55%,
+      rgba(253, 230, 138, 0.52) 100%
+    );
+    box-shadow: 0 2px 8px rgba(10, 5, 24, 0.2);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border-left: 1px dashed rgba(255, 255, 255, 0.45);
+    border-right: 1px dashed rgba(255, 255, 255, 0.45);
+  }
+
+  .text-gradient-magic {
+    background: linear-gradient(120deg, #fce7f3 0%, #e9d5ff 38%, #fde68a 72%, #f9a8d4 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn-magic {
+    background: linear-gradient(120deg, #f472b6 0%, #c084fc 52%, #fbbf24 100%);
+    background-size: 180% auto;
+    color: #16092b;
+    transition:
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.25s ease,
+      background-position 0.45s ease;
+    box-shadow:
+      0 12px 32px -10px rgba(244, 114, 182, 0.55),
+      0 4px 16px -6px rgba(251, 191, 36, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+
+  .btn-magic:hover {
+    background-position: right center;
+    transform: translateY(-2px);
+    box-shadow:
+      0 16px 38px -10px rgba(244, 114, 182, 0.65),
+      0 6px 20px -4px rgba(251, 191, 36, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  }
+
+  .btn-magic:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0617;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(192, 132, 252, 0.45), rgba(249, 168, 212, 0.45));
+  border-radius: 9999px;
+}
+
+/* Safe-area spacing helpers for notched phones */
+.safe-top {
+  top: max(1rem, env(safe-area-inset-top));
+}
+
+.safe-right {
+  right: max(1rem, env(safe-area-inset-right));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
