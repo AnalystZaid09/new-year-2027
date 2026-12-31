@@ -85,7 +85,7 @@ export function WelcomeSection({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.85, delay: 0.36, type: 'spring', stiffness: 120 }}
           className={`relative flex w-full justify-center perspective-1000 transition-all duration-700 ${
-            envelopeOpen ? 'mb-10 mt-20 sm:mt-24' : 'my-11'
+            envelopeOpen ? 'mb-10 mt-20 sm:mt-24' : 'mb-11 mt-16'
           }`}
         >
           {/* Ambient glow behind envelope */}
@@ -93,6 +93,20 @@ export function WelcomeSection({
             aria-hidden="true"
             className="absolute inset-x-0 top-1/2 mx-auto h-44 w-72 -translate-y-1/2 rounded-full bg-gradient-to-r from-blush-400/25 via-lavender-400/30 to-champagne-300/20 blur-3xl sm:w-96"
           />
+
+          {/* Subtle "Tap to open" cue when envelope is closed (static wrapper keeps horizontal centering exact) */}
+          {!envelopeOpen && (
+            <div className="pointer-events-none absolute -top-11 left-1/2 z-40 -translate-x-1/2">
+              <motion.div
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: [0, -4, 0] }}
+                transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+                className="whitespace-nowrap rounded-full border border-champagne-200/35 bg-midnight-900/75 px-3.5 py-1 text-[11px] font-semibold tracking-wide text-champagne-100 shadow-glow backdrop-blur-md"
+              >
+                Tap envelope to open 👇
+              </motion.div>
+            </div>
+          )}
 
           <motion.button
             type="button"
@@ -226,6 +240,12 @@ export function WelcomeSection({
 
             {/* Wax Seal Wrapper (translation kept on static parent so Framer Motion never shifts it!) */}
             <div className="pointer-events-none absolute left-1/2 top-[54%] z-40 -translate-x-1/2 -translate-y-1/2">
+              {!envelopeOpen && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-full border-2 border-champagne-200/70 animate-ping"
+                />
+              )}
               <motion.div
                 initial={false}
                 animate={
@@ -234,7 +254,7 @@ export function WelcomeSection({
                     : { scale: 1, opacity: 1, y: 0 }
                 }
                 transition={{ duration: 0.32, ease: 'easeOut' }}
-                className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-champagne-100/80 bg-gradient-to-br from-champagne-200 via-blush-300 to-lavender-400 shadow-glow-gold transition-transform duration-300 group-hover:scale-110"
+                className="relative flex h-12 w-12 items-center justify-center rounded-full border-2 border-champagne-100/80 bg-gradient-to-br from-champagne-200 via-blush-300 to-lavender-400 shadow-glow-gold transition-transform duration-300 group-hover:scale-110"
               >
                 <Heart className="h-5 w-5 fill-[#4b1f62] text-[#4b1f62]" />
               </motion.div>
