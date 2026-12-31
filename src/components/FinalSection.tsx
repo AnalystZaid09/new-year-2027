@@ -35,8 +35,11 @@ export function FinalSection({ onReplay }: FinalSectionProps) {
             <span>Cheers to {SURPRISE_CONFIG.year}</span>
           </div>
 
-          <h2 className="font-display text-4xl font-bold leading-tight text-gradient-magic sm:text-5xl md:text-[3.4rem]">
-            {SURPRISE_CONFIG.finale.heading}
+          <h2 className="font-display text-4xl font-bold leading-tight sm:text-5xl md:text-[3.4rem]">
+            <span className="text-gradient-magic">
+              {SURPRISE_CONFIG.finale.heading.replace(/\s*🎆\s*$/, '')}
+            </span>{' '}
+            <span className="inline-block align-middle text-[0.88em]">🎆</span>
           </h2>
 
           <p className="mt-4 text-base font-medium leading-relaxed text-blush-100/95 sm:text-lg">

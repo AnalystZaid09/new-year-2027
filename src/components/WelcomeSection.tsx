@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Sparkles, ChevronDown } from 'lucide-react';
+import { Sparkles, ChevronDown, Heart } from 'lucide-react';
 import { SURPRISE_CONFIG } from '../config/surpriseConfig';
 import { fireMiniSparkle } from '../utils/confetti';
 
@@ -27,10 +27,15 @@ export function WelcomeSection({
     window.setTimeout(() => {
       onOpen();
       setIsOpening(false);
-    }, 1050);
+    }, 1150);
   };
 
   const envelopeOpen = isOpening || hasOpened;
+
+  // Split trailing emoji from heading so gradient text-clip doesn't turn 👀 into white blobs
+  const headingMatch = SURPRISE_CONFIG.welcome.heading.match(/^(.*?)(\s*\p{Extended_Pictographic}+)$/u);
+  const headingText = headingMatch ? headingMatch[1] : SURPRISE_CONFIG.welcome.heading;
+  const headingEmoji = headingMatch ? headingMatch[2].trim() : '';
 
   return (
     <section
@@ -49,14 +54,19 @@ export function WelcomeSection({
           <span>{SURPRISE_CONFIG.welcome.badge}</span>
         </motion.div>
 
-        {/* Main heading */}
+        {/* Main heading — emoji kept outside background-clip:text so it renders in full color */}
         <motion.h1
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.12 }}
-          className="font-display text-5xl font-semibold tracking-tight text-gradient-magic sm:text-6xl md:text-7xl"
+          className="font-display text-5xl font-semibold tracking-tight sm:text-6xl md:text-7xl"
         >
-          {SURPRISE_CONFIG.welcome.heading}
+          <span className="text-gradient-magic">{headingText}</span>
+          {headingEmoji && (
+            <span className="ml-2.5 inline-block align-middle text-[0.88em]">
+              {headingEmoji}
+            </span>
+          )}
         </motion.h1>
 
         {/* Subheading */}
@@ -71,15 +81,17 @@ export function WelcomeSection({
 
         {/* Animated Interactive Envelope */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9, y: 20 }}
+          initial={{ opacity: 0, scale: 0.92, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.85, delay: 0.36, type: 'spring', stiffness: 120 }}
-          className="relative my-10 flex w-full justify-center perspective-1000"
+          className={`relative flex w-full justify-center perspective-1000 transition-all duration-700 ${
+            envelopeOpen ? 'mb-10 mt-20 sm:mt-24' : 'my-11'
+          }`}
         >
           {/* Ambient glow behind envelope */}
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 top-1/2 mx-auto h-40 w-64 -translate-y-1/2 rounded-full bg-gradient-to-r from-blush-400/25 via-lavender-400/30 to-champagne-300/20 blur-3xl sm:w-80"
+            className="absolute inset-x-0 top-1/2 mx-auto h-44 w-72 -translate-y-1/2 rounded-full bg-gradient-to-r from-blush-400/25 via-lavender-400/30 to-champagne-300/20 blur-3xl sm:w-96"
           />
 
           <motion.button
@@ -87,109 +99,146 @@ export function WelcomeSection({
             onClick={handleOpenClick}
             animate={
               envelopeOpen
-                ? { y: 6, scale: 1.02 }
-                : { y: [0, -7, 0] }
+                ? { y: 4, scale: 1.02 }
+                : { y: [0, -6, 0] }
             }
             transition={
               envelopeOpen
                 ? { duration: 0.4 }
-                : { duration: 4.2, repeat: Infinity, ease: 'easeInOut' }
+                : { duration: 4.4, repeat: Infinity, ease: 'easeInOut' }
             }
             aria-label="Open your New Year surprise envelope"
-            className="group relative h-44 w-72 cursor-pointer rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne-200 sm:h-48 sm:w-80"
+            className="group relative h-44 w-[18.5rem] cursor-pointer rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne-200 sm:h-48 sm:w-[21.5rem]"
           >
-            {/* Envelope Back */}
-            <div className="absolute inset-0 rounded-2xl border border-blush-200/30 bg-gradient-to-br from-[#3c235d] via-[#2d1a48] to-[#231438] shadow-glow" />
-
-            {/* Inner peeking letter card */}
-            <motion.div
-              initial={false}
-              animate={
-                envelopeOpen
-                  ? { y: -62, scale: 1.02, rotate: -1.5 }
-                  : { y: -6, scale: 0.96, rotate: 0 }
-              }
-              transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
-              className="paper-letter absolute inset-x-4 bottom-4 top-5 z-10 flex flex-col items-center justify-center rounded-xl px-4 text-center"
-            >
-              <span className="font-handwriting text-2xl font-semibold text-[#5b2d7a] sm:text-[1.7rem]">
-                For {SURPRISE_CONFIG.herName} 🤍
-              </span>
-              <span className="mt-1 text-[11px] font-medium uppercase tracking-[0.18em] text-[#8f60a8]">
-                A little 2027 note
-              </span>
-            </motion.div>
-
-            {/* Left & Right Envelope Side Flaps */}
+            {/* Envelope Back Shadow Box */}
             <div
               aria-hidden="true"
-              className="absolute inset-0 z-20 rounded-2xl"
-              style={{
-                background:
-                  'linear-gradient(135deg, rgba(249, 168, 212, 0.22) 0%, rgba(192, 132, 252, 0.12) 100%)',
-                clipPath: 'polygon(0 0, 50% 54%, 0 100%)',
-              }}
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 z-20 rounded-2xl"
-              style={{
-                background:
-                  'linear-gradient(225deg, rgba(233, 213, 255, 0.22) 0%, rgba(244, 114, 182, 0.12) 100%)',
-                clipPath: 'polygon(100% 0, 50% 54%, 100% 100%)',
-              }}
+              className="absolute inset-0 z-0 rounded-2xl border border-blush-200/30 bg-gradient-to-b from-[#2a1746] via-[#341d56] to-[#261440] shadow-glow"
             />
 
-            {/* Bottom Pocket Flap */}
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 z-20 rounded-b-2xl border-b border-blush-200/35"
-              style={{
-                background:
-                  'linear-gradient(180deg, #4b2b72 0%, #371e58 100%)',
-                clipPath: 'polygon(0 100%, 50% 48%, 100% 100%)',
-              }}
-            />
-
-            {/* Top Flap (flips open!) */}
+            {/* Top Flap (flips open behind the rising letter!) */}
             <motion.div
               aria-hidden="true"
               initial={false}
               animate={{
-                rotateX: envelopeOpen ? -170 : 0,
+                rotateX: envelopeOpen ? -175 : 0,
               }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               style={{
                 transformOrigin: 'top center',
                 transformStyle: 'preserve-3d',
                 zIndex: envelopeOpen ? 5 : 30,
               }}
-              className="absolute inset-x-0 top-0 h-[58%] rounded-t-2xl"
+              className="absolute inset-x-0 top-0 h-[56%] rounded-t-2xl"
             >
+              {/* Soft outer flap highlight */}
               <div
-                className="h-full w-full rounded-t-2xl border-t border-white/25"
+                className="h-full w-full rounded-t-2xl"
                 style={{
                   background:
-                    'linear-gradient(180deg, #633b91 0%, #48276e 100%)',
+                    'linear-gradient(180deg, #7444a8 0%, #562f82 78%, #47256d 100%)',
                   clipPath: 'polygon(0 0, 100% 0, 50% 100%)',
-                  filter: 'drop-shadow(0 6px 12px rgba(8, 3, 20, 0.45))',
+                  filter: 'drop-shadow(0 8px 14px rgba(10, 4, 24, 0.5))',
                 }}
               />
             </motion.div>
 
-            {/* Golden Wax Seal */}
+            {/* Inner Cream Letter Card (tucked cleanly inside until opened!) */}
             <motion.div
               initial={false}
               animate={
                 envelopeOpen
-                  ? { scale: 0, opacity: 0, y: -20 }
-                  : { scale: 1, opacity: 1, y: 0 }
+                  ? { y: -74, opacity: 1, scale: 1, rotate: -1.5 }
+                  : { y: 4, opacity: 0, scale: 0.94, rotate: 0 }
               }
-              transition={{ duration: 0.35 }}
-              className="absolute left-1/2 top-[48%] z-40 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-champagne-100/70 bg-gradient-to-br from-champagne-200 via-blush-300 to-lavender-400 text-lg shadow-glow-gold transition-transform duration-300 group-hover:scale-110"
+              transition={{
+                duration: 0.72,
+                delay: envelopeOpen ? 0.18 : 0,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="paper-letter absolute inset-x-5 bottom-5 top-4 z-10 flex flex-col items-center justify-center rounded-xl border border-blush-200/70 px-4 text-center"
             >
-              <span aria-hidden="true">💌</span>
+              <span className="font-handwriting text-2xl font-bold text-[#522473] sm:text-[1.75rem]">
+                For {SURPRISE_CONFIG.herName} 🤍
+              </span>
+              <span className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9b5ea8]">
+                A little 2027 note
+              </span>
             </motion.div>
+
+            {/* SOLID Left & Right Flaps — completely hide the white card when closed */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-20 overflow-hidden rounded-2xl"
+            >
+              {/* Left flap */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    'linear-gradient(135deg, #4f2c78 0%, #3d2160 65%, #311a4e 100%)',
+                  clipPath: 'polygon(0 0, 52% 52%, 0 100%)',
+                }}
+              />
+              {/* Right flap */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    'linear-gradient(225deg, #54307f 0%, #402364 65%, #321b50 100%)',
+                  clipPath: 'polygon(100% 0, 48% 52%, 100% 100%)',
+                }}
+              />
+              {/* Bottom pocket flap */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    'linear-gradient(180deg, #5e368c 0%, #47266d 55%, #381d57 100%)',
+                  clipPath: 'polygon(0 100%, 50% 48%, 100% 100%)',
+                }}
+              />
+
+              {/* Delicate gold-tinted crease lines */}
+              <svg
+                className="absolute inset-0 h-full w-full"
+                viewBox="0 0 340 192"
+                preserveAspectRatio="none"
+                fill="none"
+              >
+                <path
+                  d="M0 192L170 92L340 192"
+                  stroke="rgba(253, 230, 138, 0.28)"
+                  strokeWidth="1.2"
+                />
+                {!envelopeOpen && (
+                  <path
+                    d="M0 0L170 107L340 0"
+                    stroke="rgba(251, 207, 232, 0.32)"
+                    strokeWidth="1.3"
+                  />
+                )}
+              </svg>
+
+              {/* Outer satin border frame */}
+              <div className="absolute inset-0 rounded-2xl border border-blush-200/30" />
+            </div>
+
+            {/* Wax Seal Wrapper (translation kept on static parent so Framer Motion never shifts it!) */}
+            <div className="pointer-events-none absolute left-1/2 top-[54%] z-40 -translate-x-1/2 -translate-y-1/2">
+              <motion.div
+                initial={false}
+                animate={
+                  envelopeOpen
+                    ? { scale: 0, opacity: 0, y: -14 }
+                    : { scale: 1, opacity: 1, y: 0 }
+                }
+                transition={{ duration: 0.32, ease: 'easeOut' }}
+                className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-champagne-100/80 bg-gradient-to-br from-champagne-200 via-blush-300 to-lavender-400 shadow-glow-gold transition-transform duration-300 group-hover:scale-110"
+              >
+                <Heart className="h-5 w-5 fill-[#4b1f62] text-[#4b1f62]" />
+              </motion.div>
+            </div>
           </motion.button>
         </motion.div>
 
