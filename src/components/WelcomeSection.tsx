@@ -30,7 +30,7 @@ export function WelcomeSection({
     }, 1150);
   };
 
-  const envelopeOpen = isOpening || hasOpened;
+  const envelopeOpen = isOpening;
 
   // Split trailing emoji from heading so gradient text-clip doesn't turn 👀 into white blobs
   const headingMatch = SURPRISE_CONFIG.welcome.heading.match(/^(.*?)(\s*\p{Extended_Pictographic}+)$/u);
@@ -85,7 +85,7 @@ export function WelcomeSection({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.85, delay: 0.36, type: 'spring', stiffness: 120 }}
           className={`relative flex w-full justify-center perspective-1000 transition-all duration-700 ${
-            envelopeOpen ? 'mb-10 mt-20 sm:mt-24' : 'mb-11 mt-16'
+            envelopeOpen ? 'mb-10 mt-28 sm:mt-32' : 'mb-11 mt-16'
           }`}
         >
           {/* Ambient glow behind envelope */}
